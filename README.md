@@ -7,15 +7,25 @@ This project contains an **Apache Flink** streaming job that generates synthetic
 
 ```
 flink-mongodb-job/
-├── pom.xml                            # Maven build config (Flink + Mongo deps + Shade plugin)
+
+├── pom.xml        
+
 └── src
+
     └── main
+
         └── java
+        
             └── com
+            
                 └── rhyno
+                
                     └── flinkmongo
+                    
                         ├── Event.java
+                        
                         ├── MongoSink.java
+                        
                         └── FlinkMongoExample.java
 ```
 
