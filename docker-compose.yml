@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  jobmanager:
+    image: flink:1.20.2
+    container_name: flink-jobmanager
+    hostname: jobmanager
+    ports:
+      - "8081:8081"   # Flink Web UI
+    command: jobmanager
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+    networks:
+      - flink-network
+
+  taskmanager:
+    image: flink:1.20.2
+    container_name: flink-taskmanager
+    depends_on:
+      - jobmanager
+    command: taskmanager
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+    networks:
+      - flink-network
+
+  mongodb:
+    image: mongo:8.0.12
+    container_name: flink-mongodb
+    ports:
+      - "27017:27017"    # MongoDB default port
+    volumes:
+      - ./mongodata:/data/db   # Persist MongoDB data locally
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: user
+      MONGO_INITDB_ROOT_PASSWORD: password
+    networks:
+      - flink-network
+
+networks:
+  flink-network:
+    driver: bridge
